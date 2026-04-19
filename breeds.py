@@ -1,0 +1,131 @@
+# Canonical class names must exactly match folder names in data/train/
+BREEDS = {
+    "cattle": [
+        "Amritmahal", "Ayrshire", "Banni", "Bargur", "Brown_Swiss",
+        "Chhattisgarhi", "Chilika", "Dangi", "Deoni", "Gir",
+        "Gojri", "Guernsey", "Hallikar", "Hariana", "Holstein_Friesian",
+        "Jersey", "Kalahandi", "Kangayam", "Kankrej", "Kasargod",
+        "Kenkatha", "Kherigarh", "Khillari", "Krishna_Valley", "Luit",
+        "Malnad_Gidda", "Marathwada", "Nagori", "Nimari", "Ongole",
+        "Pulikulam", "Rathi", "Red_Dane", "Red_Sindhi", "Sahiwal",
+        "Tharparkar", "Umblachery", "Vechur",
+    ],
+    "buffalo": [
+        "Bhadawari", "Jaffarabadi", "Mehsana", "Murrah",
+        "Nagpuri", "Nili_Ravi", "Pandharpuri", "Surti", "Toda",
+    ],
+}
+
+ALL_BREEDS   = BREEDS["cattle"] + BREEDS["buffalo"]
+NUM_CLASSES  = len(ALL_BREEDS)
+CLASS_TO_IDX = {b: i for i, b in enumerate(ALL_BREEDS)}
+IDX_TO_CLASS = {i: b for b, i in CLASS_TO_IDX.items()}
+
+# Display names (human-readable, used in UI)
+DISPLAY_NAME = {
+    "Amritmahal":        "Amritmahal",
+    "Ayrshire":          "Ayrshire",
+    "Banni":             "Banni",
+    "Bargur":            "Bargur",
+    "Brown_Swiss":       "Brown Swiss",
+    "Chhattisgarhi":     "Chhattisgarhi",
+    "Chilika":           "Chilika",
+    "Dangi":             "Dangi",
+    "Deoni":             "Deoni",
+    "Gir":               "Gir",
+    "Gojri":             "Gojri",
+    "Guernsey":          "Guernsey",
+    "Hallikar":          "Hallikar",
+    "Hariana":           "Hariana",
+    "Holstein_Friesian": "Holstein Friesian",
+    "Jersey":            "Jersey",
+    "Kalahandi":         "Kalahandi",
+    "Kangayam":          "Kangayam",
+    "Kankrej":           "Kankrej",
+    "Kasargod":          "Kasargod",
+    "Kenkatha":          "Kenkatha",
+    "Kherigarh":         "Kherigarh",
+    "Khillari":          "Khillari",
+    "Krishna_Valley":    "Krishna Valley",
+    "Luit":              "Luit",
+    "Malnad_Gidda":      "Malnad Gidda",
+    "Marathwada":        "Marathwada",
+    "Nagori":            "Nagori",
+    "Nimari":            "Nimari",
+    "Ongole":            "Ongole",
+    "Pulikulam":         "Pulikulam",
+    "Rathi":             "Rathi",
+    "Red_Dane":          "Red Dane",
+    "Red_Sindhi":        "Red Sindhi",
+    "Sahiwal":           "Sahiwal",
+    "Tharparkar":        "Tharparkar",
+    "Umblachery":        "Umblachery",
+    "Vechur":            "Vechur",
+    "Bhadawari":         "Bhadawari",
+    "Jaffarabadi":       "Jaffarabadi",
+    "Mehsana":           "Mehsana",
+    "Murrah":            "Murrah",
+    "Nagpuri":           "Nagpuri",
+    "Nili_Ravi":         "Nili-Ravi",
+    "Pandharpuri":       "Pandharpuri",
+    "Surti":             "Surti",
+    "Toda":              "Toda",
+}
+
+BREED_INFO = {
+    "Amritmahal":        {"region": "Karnataka",          "color": "Grey",                "horns": "Long forward",    "purpose": "Draft",      "avg_milk_kg": 500},
+    "Ayrshire":          {"region": "Scotland (exotic)",  "color": "Red/White",           "horns": "Curved outward",  "purpose": "Milk",       "avg_milk_kg": 5500},
+    "Banni":             {"region": "Gujarat",            "color": "White/Grey",          "horns": "Curved",          "purpose": "Milk",       "avg_milk_kg": 1800},
+    "Bargur":            {"region": "Tamil Nadu",         "color": "Brown/White",         "horns": "Curved inward",   "purpose": "Draft",      "avg_milk_kg": 400},
+    "Brown_Swiss":       {"region": "Switzerland (exotic)","color": "Brown/Grey",         "horns": "Short curved",    "purpose": "Dual",       "avg_milk_kg": 6000},
+    "Chhattisgarhi":     {"region": "Chhattisgarh",       "color": "Black/Grey",          "horns": "Short curved",    "purpose": "Draft",      "avg_milk_kg": 600},
+    "Chilika":           {"region": "Odisha",             "color": "Grey/White",          "horns": "Short",           "purpose": "Draft",      "avg_milk_kg": 500},
+    "Dangi":             {"region": "Maharashtra",        "color": "Red/White spotted",   "horns": "Short curved",    "purpose": "Draft",      "avg_milk_kg": 500},
+    "Deoni":             {"region": "Karnataka/MH",       "color": "Black/White spotted", "horns": "Curved outward",  "purpose": "Dual",       "avg_milk_kg": 900},
+    "Gir":               {"region": "Gujarat",            "color": "Red/White spotted",   "horns": "Curved inward",   "purpose": "Milk",       "avg_milk_kg": 1590},
+    "Gojri":             {"region": "Punjab/HP",          "color": "White/Grey",          "horns": "Medium curved",   "purpose": "Dual",       "avg_milk_kg": 1200},
+    "Guernsey":          {"region": "UK (exotic)",        "color": "Fawn/White",          "horns": "Curved",          "purpose": "Milk",       "avg_milk_kg": 5000},
+    "Hallikar":          {"region": "Karnataka",          "color": "Grey/White",          "horns": "Long curved",     "purpose": "Draft",      "avg_milk_kg": 572},
+    "Hariana":           {"region": "Haryana",            "color": "White",               "horns": "Short",           "purpose": "Dual",       "avg_milk_kg": 1140},
+    "Holstein_Friesian": {"region": "Netherlands (exotic)","color": "Black/White patches","horns": "Short",           "purpose": "Milk",       "avg_milk_kg": 7000},
+    "Jersey":            {"region": "UK (exotic)",        "color": "Fawn/Brown",          "horns": "Short/polled",    "purpose": "Milk",       "avg_milk_kg": 4500},
+    "Kalahandi":         {"region": "Odisha",             "color": "Black",               "horns": "Short",           "purpose": "Draft",      "avg_milk_kg": 500},
+    "Kangayam":          {"region": "Tamil Nadu",         "color": "Grey/White",          "horns": "Curved inward",   "purpose": "Draft",      "avg_milk_kg": 600},
+    "Kankrej":           {"region": "Gujarat",            "color": "Silver grey",         "horns": "Lyre-shaped",     "purpose": "Dual",       "avg_milk_kg": 1738},
+    "Kasargod":          {"region": "Kerala",             "color": "Various",             "horns": "Short",           "purpose": "Dual",       "avg_milk_kg": 400},
+    "Kenkatha":          {"region": "UP/MP",              "color": "Grey/White",          "horns": "Short curved",    "purpose": "Draft",      "avg_milk_kg": 450},
+    "Kherigarh":         {"region": "Uttar Pradesh",      "color": "White/Grey",          "horns": "Short",           "purpose": "Draft",      "avg_milk_kg": 500},
+    "Khillari":          {"region": "Maharashtra",        "color": "Grey/White",          "horns": "Long backward",   "purpose": "Draft",      "avg_milk_kg": 450},
+    "Krishna_Valley":    {"region": "Karnataka/AP",       "color": "Grey/White",          "horns": "Short curved",    "purpose": "Draft",      "avg_milk_kg": 600},
+    "Luit":              {"region": "Assam",              "color": "Various",             "horns": "Short",           "purpose": "Dual",       "avg_milk_kg": 500},
+    "Malnad_Gidda":      {"region": "Karnataka",          "color": "Various",             "horns": "Short",           "purpose": "Dual",       "avg_milk_kg": 500},
+    "Marathwada":        {"region": "Maharashtra",        "color": "Grey/White",          "horns": "Medium curved",   "purpose": "Draft",      "avg_milk_kg": 600},
+    "Nagori":            {"region": "Rajasthan",          "color": "White/Grey",          "horns": "Long curved",     "purpose": "Draft",      "avg_milk_kg": 600},
+    "Nimari":            {"region": "Madhya Pradesh",     "color": "Red/Brown",           "horns": "Medium curved",   "purpose": "Draft",      "avg_milk_kg": 540},
+    "Ongole":            {"region": "Andhra Pradesh",     "color": "White/Grey",          "horns": "Short thick",     "purpose": "Draft",      "avg_milk_kg": 600},
+    "Pulikulam":         {"region": "Tamil Nadu",         "color": "Grey/Brown",          "horns": "Curved inward",   "purpose": "Draft",      "avg_milk_kg": 400},
+    "Rathi":             {"region": "Rajasthan",          "color": "Brown/White patches", "horns": "Short curved",    "purpose": "Milk",       "avg_milk_kg": 1800},
+    "Red_Dane":          {"region": "Denmark (exotic)",   "color": "Red",                 "horns": "Short curved",    "purpose": "Dual",       "avg_milk_kg": 5500},
+    "Red_Sindhi":        {"region": "Sindh (origin)",     "color": "Deep red",            "horns": "Short curved",    "purpose": "Milk",       "avg_milk_kg": 1840},
+    "Sahiwal":           {"region": "Punjab/Rajasthan",   "color": "Reddish brown",       "horns": "Short/stumpy",    "purpose": "Milk",       "avg_milk_kg": 2325},
+    "Tharparkar":        {"region": "Rajasthan",          "color": "White/Grey",          "horns": "Lyre-shaped",     "purpose": "Dual",       "avg_milk_kg": 1749},
+    "Umblachery":        {"region": "Tamil Nadu",         "color": "Grey",                "horns": "Short curved",    "purpose": "Draft",      "avg_milk_kg": 500},
+    "Vechur":            {"region": "Kerala",             "color": "Various",             "horns": "Short",           "purpose": "Milk",       "avg_milk_kg": 500},
+    "Bhadawari":         {"region": "UP/MP",              "color": "Copper/Brown",        "horns": "Curved upward",   "purpose": "Milk/Draft", "avg_milk_kg": 800},
+    "Jaffarabadi":       {"region": "Gujarat",            "color": "Black",               "horns": "Heavy drooping",  "purpose": "Milk",       "avg_milk_kg": 1900},
+    "Mehsana":           {"region": "Gujarat",            "color": "Black/Brown",         "horns": "Semi-coiled",     "purpose": "Milk",       "avg_milk_kg": 1800},
+    "Murrah":            {"region": "Haryana/Punjab",     "color": "Jet black",           "horns": "Tightly coiled",  "purpose": "Milk",       "avg_milk_kg": 2200},
+    "Nagpuri":           {"region": "Maharashtra",        "color": "Black",               "horns": "Flat curved",     "purpose": "Draft",      "avg_milk_kg": 900},
+    "Nili_Ravi":         {"region": "Punjab",             "color": "Black",               "horns": "Coiled",          "purpose": "Milk",       "avg_milk_kg": 1800},
+    "Pandharpuri":       {"region": "Maharashtra",        "color": "Black/White",         "horns": "Long curved",     "purpose": "Milk",       "avg_milk_kg": 1500},
+    "Surti":             {"region": "Gujarat",            "color": "Brown/Rust",          "horns": "Sickle-shaped",   "purpose": "Milk",       "avg_milk_kg": 1700},
+    "Toda":              {"region": "Tamil Nadu",         "color": "Brown",               "horns": "Curved outward",  "purpose": "Milk",       "avg_milk_kg": 500},
+}
+
+
+def get_species(breed: str) -> str:
+    return "Buffalo" if breed in BREEDS["buffalo"] else "Cattle"
+
+
+def display(breed: str) -> str:
+    return DISPLAY_NAME.get(breed, breed.replace("_", " "))
